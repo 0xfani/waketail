@@ -75,8 +75,20 @@ export function scoreToken(input: { history: HistoricalSeries; volume24h: number
   return { awakening, liquidityTrap, signals, metrics, dataSufficient, warnings: dataSufficient ? [] : [`Only ${input.history.points.length} daily history buckets; score is provisional.`] };
 }
 
-export function tokenLinks(contractAddress: string | null): TokenLinks {
-  if (!contractAddress) return { solscan: null, rugcheck: null, jupiterSwap: null, meteora: null, orca: null };
-  const mint = encodeURIComponent(contractAddress);
-  return { solscan: `https://solscan.io/token/${mint}`, rugcheck: `https://rugcheck.xyz/tokens/${mint}`, jupiterSwap: `https://jup.ag/swap/SOL-${mint}`, meteora: `https://app.meteora.ag/pools?search=${mint}`, orca: `https://www.orca.so/search?query=${mint}` };
+function encodeSearchTerm(value: string): string {
+  return encodeURIComponent(value.trim());
+}
+
+export function tokenLinks(contractAddress: string | null, symbol: string): TokenLinks {
+  const cleanedSymbol = symbol.trim();
+  const searchTerm = contractAddress ?? cleanedSymbol;
+  const encodedSearch = searchTerm ? encodeSearchTerm(searchTerm) : null;
+  const encodedMint = contractAddress ? encodeSearchTerm(contractAddress) : null;
+  return {
+    solscan: encodedMint ? `https://solscan.io/token/${encodedMint}` : null,
+    rugcheck: encodedMint ? `https://rugcheck.xyz/tokens/${encodedMint}` : null,
+    jupiterSwap: encodedSearch ? (contractAddress ? `https://jup.ag/swap/SOL-${encodedMint}` : `https://jup.ag/tokens/${encodedSearch}`) : null,
+    meteora: encodedSearch ? `https://app.meteora.ag/pools?search=${encodedSearch}` : null,
+    orca: encodedSearch ? `https://www.orca.so/search?query=${encodedSearch}` : null,
+  };
 }

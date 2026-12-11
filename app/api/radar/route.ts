@@ -27,7 +27,7 @@ export async function GET(request: Request) {
         priceChange24hPct: coin.price_change_percentage_24h ?? coin.price_change_percentage_24h_in_currency ?? 0 });
       return { id: coin.id, symbol: coin.symbol, name: coin.name, image: coin.image ?? null, contractAddress, isRwa,
         price: coin.current_price ?? 0, marketCap: coin.market_cap ?? 0, volume24h: coin.total_volume ?? 0,
-        score, history, aiBrief: null, links: tokenLinks(contractAddress) };
+        score, history, aiBrief: null, links: tokenLinks(contractAddress, coin.symbol) };
     }).sort((a, b) => b.score.awakening.total - a.score.awakening.total);
     const { limit, filter } = parsedQuery.data;
     const filtered = tokens.filter((token) => filter === 'all'

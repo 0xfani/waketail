@@ -367,10 +367,17 @@ export function isCoinGeckoPoint(value: unknown): value is CoinGeckoPoint {
   );
 }
 
-/** Read the Solana mint from any platform map; `null` when absent/empty. */
+const SOLANA_MINT_REGEX = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+
+/** True when a string looks like a canonical Solana mint / pubkey. */
+export function isSolanaMintAddress(value: string | null | undefined): value is string {
+  return typeof value === 'string' && SOLANA_MINT_REGEX.test(value.trim());
+}
+
+/** Read the Solana mint from any platform map; `null` when absent/invalid. */
 export function solanaMintFrom(platforms: CoinGeckoPlatforms | undefined): string | null {
-  const mint = platforms?.solana;
-  return typeof mint === 'string' && mint.trim().length > 0 ? mint.trim() : null;
+  const mint = platforms?.solana?.trim();
+  return isSolanaMintAddress(mint) ? mint : null;
 }
 
 /** True when a market row fits the long-tail screen (Blueprint §3.A). */

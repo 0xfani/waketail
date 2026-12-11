@@ -1,6 +1,7 @@
 import {
   HISTORY_DAYS,
   LONG_TAIL_FILTER,
+  solanaMintFrom,
   type CoinGeckoMarketChartRaw,
   type CoinGeckoMarketItem,
   type HistoryPoint,
@@ -175,7 +176,7 @@ export async function fetchSolanaRadar(): Promise<RadarFetchResult> {
       return {
         coin,
         isRwa,
-        contractAddress: (coin.platforms?.solana ?? platformsById.get(coin.id)?.solana)?.trim() || null,
+        contractAddress: solanaMintFrom(coin.platforms ?? platformsById.get(coin.id)),
         history: dailySeries(raw),
       } satisfies TokenHistoryResult;
     }));
