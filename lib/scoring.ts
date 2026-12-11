@@ -84,11 +84,12 @@ export function tokenLinks(contractAddress: string | null, symbol: string): Toke
   const searchTerm = contractAddress ?? cleanedSymbol;
   const encodedSearch = searchTerm ? encodeSearchTerm(searchTerm) : null;
   const encodedMint = contractAddress ? encodeSearchTerm(contractAddress) : null;
+  const tokenPath = encodedMint ?? encodedSearch;
   return {
     solscan: encodedMint ? `https://solscan.io/token/${encodedMint}` : null,
     rugcheck: encodedMint ? `https://rugcheck.xyz/tokens/${encodedMint}` : null,
-    jupiterSwap: encodedSearch ? (contractAddress ? `https://jup.ag/swap/SOL-${encodedMint}` : `https://jup.ag/tokens/${encodedSearch}`) : null,
-    meteora: encodedSearch ? `https://app.meteora.ag/pools?search=${encodedSearch}` : null,
+    jupiterSwap: tokenPath ? `https://jup.ag/tokens/${tokenPath}` : null,
+    meteora: tokenPath ? `https://app.meteora.ag/tokens/${tokenPath}` : null,
     orca: encodedSearch ? `https://www.orca.so/search?query=${encodedSearch}` : null,
   };
 }
