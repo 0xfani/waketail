@@ -172,7 +172,7 @@ export function RadarTerminal() {
 
       <MetricCards tokens={tokens} scoredCount={data?.meta.scoredCount ?? tokens.length} />
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 space-y-3 px-4 pb-10 sm:px-6">
+      <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 space-y-3 px-4 pb-10 sm:px-6">
         <ScannerToolbar
           query={query}
           onQuery={setQuery}

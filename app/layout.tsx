@@ -52,7 +52,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-void text-body">{children}</body>
+      <body className="min-h-full bg-void text-body">
+        <div aria-hidden="true" className="wk-ambient" />
+        <div className="wk-content">{children}</div>
+      </body>
     </html>
   );
 }

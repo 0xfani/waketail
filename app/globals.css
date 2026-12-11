@@ -77,8 +77,55 @@ body {
 }
 
 @utility panel {
-  background-color: var(--color-panel);
-  border: 1px solid var(--color-line);
+  background-color: rgba(20, 19, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 60px -42px rgba(0, 0, 0, 0.9);
+}
+
+.wk-shell {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+.wk-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--background);
+}
+
+.wk-ambient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 0.5px, transparent 0.5px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+}
+
+.wk-ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(249, 115, 22, 0.08), transparent 36%),
+    radial-gradient(circle at 82% 0%, rgba(251, 146, 60, 0.05), transparent 34%);
+  filter: blur(18px);
+  transform: translateZ(0);
+}
+
+.wk-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
 }
 
 /* Subtle blueprint grid behind the hero and page edges */
