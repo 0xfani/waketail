@@ -28,6 +28,7 @@ Built for the Superteam "Long Tail" hackathon. Next.js 16 (App Router), TypeScri
 - [Deployment (Vercel)](#deployment-vercel)
 - [Project structure](#project-structure)
 - [Limitations & disclaimer](#limitations--disclaimer)
+- [License](#license)
 
 ---
 
