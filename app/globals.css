@@ -6,12 +6,12 @@
    ========================================================================== */
 
 @theme {
-  --color-void: #0e0d0c;
-  --color-panel: #151412;
-  --color-panel-2: #1a1917;
-  --color-panel-3: #201e1a;
-  --color-line: #24221f;
-  --color-line-2: #332f29;
+  --color-void: #09090b;
+  --color-panel: #121216;
+  --color-panel-2: #1a1b22;
+  --color-panel-3: #20222a;
+  --color-line: #252733;
+  --color-line-2: #34384a;
 
   --color-accent: #f97316;
   --color-accent-soft: #fba55f;
@@ -33,7 +33,7 @@
 
 :root {
   color-scheme: dark;
-  --background: #0e0d0c;
+  --background: #09090b;
   --foreground: #e9e5df;
 }
 
@@ -77,10 +77,10 @@ body {
 }
 
 @utility panel {
-  background-color: rgba(20, 19, 18, 0.85);
+  background-color: rgba(18, 18, 22, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   box-shadow: 0 18px 60px -42px rgba(0, 0, 0, 0.9);
 }
 
@@ -103,8 +103,8 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 0.5px, transparent 0.5px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(circle, rgba(226, 232, 240, 0.12) 0.5px, transparent 0.5px);
+  background-size: 22px 22px;
   background-position: 0 0;
   opacity: 0.9;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
@@ -115,9 +115,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 18% 0%, rgba(249, 115, 22, 0.08), transparent 36%),
-    radial-gradient(circle at 82% 0%, rgba(251, 146, 60, 0.05), transparent 34%);
+  background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.06) 45%, transparent 80%);
   filter: blur(18px);
   transform: translateZ(0);
 }
