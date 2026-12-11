@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Waketail — Editorial Dark Institutional Scanner
+   Warm charcoal ground, amber-orange accent, emerald signals, mono numerals.
+   ========================================================================== */
+
+@theme {
+  --color-void: #0e0d0c;
+  --color-panel: #151412;
+  --color-panel-2: #1a1917;
+  --color-panel-3: #201e1a;
+  --color-line: #24221f;
+  --color-line-2: #332f29;
+
+  --color-accent: #f97316;
+  --color-accent-soft: #fba55f;
+  --color-accent-dim: #7c2d12;
+
+  --color-signal: #22c55e;
+  --color-signal-dim: #14532d;
+  --color-warn: #f5b942;
+  --color-risk: #ef4444;
+
+  --color-body: #e9e5df;
+  --color-muted: #8a857d;
+  --color-muted-2: #5e5a53;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0e0d0c;
+  --foreground: #e9e5df;
+}
+
+html {
+  background-color: var(--background);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(249, 115, 22, 0.28);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Thin warm scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #332f29 transparent;
+}
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #332f29;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@utility panel {
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-line);
+}
+
+/* Subtle blueprint grid behind the hero and page edges */
+@utility grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility glow-accent {
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.22), 0 18px 50px -24px rgba(249, 115, 22, 0.55);
+}
+
+/* ---- motion -------------------------------------------------------------- */
+
+@keyframes wk-radar-sweep {
+  to { transform: rotate(360deg); }
+}
+@keyframes wk-blip {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes wk-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes wk-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes wk-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes wk-drawer-in {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes wk-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.radar-sweep {
+  transform-origin: 50% 50%;
+  animation: wk-radar-sweep 9s linear infinite;
+}
+.radar-blip {
+  animation: wk-blip 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.live-dot {
+  animation: wk-pulse 2s ease-in-out infinite;
+}
+.skeleton {
+  background-image: linear-gradient(90deg, #1a1917 25%, #24221f 37%, #1a1917 63%);
+  background-size: 200% 100%;
+  animation: wk-shimmer 1.5s ease-in-out infinite;
+}
+.row-rise {
+  animation: wk-rise 0.32s ease-out both;
+}
+.drawer-in {
+  animation: wk-drawer-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.backdrop-in {
+  animation: wk-fade-in 0.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep,
+  .radar-blip,
+  .live-dot,
+  .skeleton,
+  .row-rise,
+  .drawer-in,
+  .backdrop-in {
+    animation: none;
+  }
+}
